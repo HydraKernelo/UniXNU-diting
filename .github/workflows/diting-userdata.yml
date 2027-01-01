@@ -18,10 +18,10 @@ on:
         type: string
         default: "https://updates.cdn-apple.com/2026WinterFCS/fullrestores/140-97953/5F3051CD-5405-4FEF-889E-C3B78E0F376F/iPhone11,8_18.7.10_22H374_Restore.ipsw"
       data_mib:
-        description: "Data APFS volume size in KiB (default: 33554432 = 32 GiB)"
+        description: "Data APFS volume size in KiB (default: 16777216 = 16 GiB)"
         required: false
         type: string
-        default: "33554432"
+        default: "16777216"
 
 permissions:
   contents: read
@@ -150,14 +150,31 @@ jobs:
         run: |
           hdiutil detach "${{ steps.phone_donor.outputs.dev }}" || true
           rm -rf "$RUNNER_TEMP/diting-phone-donor" || true
-      - uses: actions/upload-artifact@v4
+      - name: upload OS window
+        uses: actions/upload-artifact@v4
         with:
           name: diting-os-window
           retention-days: 14
           if-no-files-found: error
           path: |
             ${{ runner.temp }}/diting-userland/diting-ipados18-system.cdr
-            ${{ runner.temp }}/diting-userland/diting-ipados18-data.packed
             ${{ runner.temp }}/diting-userland/report.json
             ${{ runner.temp }}/diting-userland/volume-layout.json
             ${{ runner.temp }}/diting-userland/apply-complete.json
+            ${{ runner.temp }}/diting-userland/result.json
+      - name: upload SystemOS window
+        uses: actions/upload-artifact@v4
+        with:
+          name: diting-systemos-window
+          retention-days: 14
+          if-no-files-found: error
+          path: |
+            ${{ runner.temp }}/diting-userland/diting-ipados18-systemos.cdr
+      - name: upload Data window
+        uses: actions/upload-artifact@v4
+        with:
+          name: diting-data-window
+          retention-days: 14
+          if-no-files-found: error
+          path: |
+            ${{ runner.temp }}/diting-userland/diting-ipados18-data.cdr

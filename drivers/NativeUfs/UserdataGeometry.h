@@ -10,8 +10,8 @@ static bool ufsExpectedUserdataGeometry(const void *firstData, size_t firstSize,
                                        uint64_t *first, uint64_t *last)
 {
   if (!firstData && !lastData) {
-    *first = 0x2F8A00ULL;
-    *last = 0x3ADF3FAULL;
+    *first = 0x2EDF300ULL;
+    *last = 0x3ADF2FFULL;
     return true;
   }
   if (!firstData || !lastData || firstSize != sizeof(*first) || lastSize != sizeof(*last))

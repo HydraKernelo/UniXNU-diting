@@ -134,8 +134,8 @@ volume-up-ppid = 0x18d
 "diting,gcc-ufs-page" = 0x187000
 "diting,smmu-base" = 0x15000000
 "diting,smmu-size" = 0x100000
-"unixnu,userdata-first-lba" = 0x2f8a00
-"unixnu,userdata-last-lba" = 0x3adf3fa
+"unixnu,userdata-first-lba" = 0x2edf300
+"unixnu,userdata-last-lba" = 0x3adf2ff
 
 [adt.arm-io.ufshc.u32]
 "diting,smmu-stream-id" = 0xe0
@@ -305,8 +305,8 @@ chip_id = "0x8010"
 #   /sys/class/block/sda37/size  = 468930520 (512-byte sectors) = 58616315 4K
 #   240,092,426,240 bytes = 223.6 GiB; sda queue logical_block_size = 4096
 # The values this table carried before were inherited from the Diting baseline.
-first_lba = 0x2F8A00
-last_lba = 0x3ADF3FA
+first_lba = 0x2EDF300
+last_lba = 0x3ADF2FF
 lba_bytes = 4096
 # The windows of the userdata image are the OS and SystemOS disk images of the IPSW, in
 # that order; the OS profile lists them ([userdata] windows of

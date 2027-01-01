@@ -9,7 +9,7 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1];MIB=1<<20
 sys.path.insert(0,str(ROOT/'scripts'))
 import diting_paths
-FIRST=0x2F8A00;LAST=0x3ADF3FA
+FIRST=0x2EDF300;LAST=0x3ADF2FF
 
 def digest_file(path):
     digest=hashlib.sha256()
@@ -38,5 +38,5 @@ for i,r in enumerate(records):struct.pack_into('<32sQQII32s40s',header,24+i*128,
 # Directory checksum covers the 4064-byte header, which now includes each window SHA-256.
 header[4064:]=hashlib.sha256(header[:4064]).digest()
 a.output_dir.mkdir(parents=True,exist_ok=True);(a.output_dir/'shngroot-ipados18.bin').write_bytes(header)
-result=dict(build='22H374',board='Diting/SM8475',target='/dev/block/by-name/userdata',partition_first_4k=FIRST,partition_last_4k=LAST,image_bytes=cursor,windows=records,image_verification='window sha256 recorded in the directory',partition_writes=False)
+result=dict(build='22H374',board='Diting/SM8475',target='/dev/block/by-name/unixnu',partition_first_4k=FIRST,partition_last_4k=LAST,image_bytes=cursor,windows=records,image_verification='window sha256 recorded in the directory',partition_writes=False)
 (a.output_dir/'ufs-layout.json').write_text(json.dumps(result,indent=2)+'\n');print(json.dumps(result,indent=2))
